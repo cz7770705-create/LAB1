@@ -1,0 +1,19 @@
+# Python 虚拟环境
+venv/
+venv_*/
+.venv/
+env/
+
+# Python 缓存
+__pycache__/
+*.pyc
+*.pyo
+
+# DVC
+.dvc/
+.dvc_cache/
+
+# IDE
+.vscode/
+.idea/
+.DS_Store

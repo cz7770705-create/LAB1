@@ -1,0 +1,55 @@
+# params.yaml
+preprocess:
+  target_log: true   # 训练时是否对目标变量取对数（log1p）
+
+preprocessing:
+  target: "selling_price"
+  numeric_features:
+    - "car_age"
+    - "km_driven"
+    - "present_price"
+    - "engine"
+    - "max_power"
+    - "torque"
+    - "mileage"
+    - "seats"
+  categorical_features:
+    - "fuel"
+    - "seller_type"
+    - "transmission"
+    - "owner"
+  test_size: 0.2
+  random_state: 42
+  log_transform_target: true
+
+linear_regression:
+  fit_intercept: true
+  positive: false
+
+decision_tree:
+  max_depth: 10
+  min_samples_split: 5
+  random_state: 42
+
+catboost:
+  iterations: 500
+  learning_rate: 0.03
+  depth: 6
+  random_seed: 42
+
+xgboost:
+  n_estimators: 300
+  max_depth: 6
+  learning_rate: 0.05
+  subsample: 0.8
+  colsample_bytree: 0.8
+  random_state: 42
+
+mlp:
+  hidden_layers: [64, 32]
+  activation: "relu"
+  epochs: 100
+  batch_size: 32
+  learning_rate: 0.001
+  validation_split: 0.1
+  early_stopping_patience: 10

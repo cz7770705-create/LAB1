@@ -1,0 +1,259 @@
+# dvc.yaml
+stages:
+  prepare_data:
+    cmd: python prepare.py
+    deps:
+      - data/car_data.csv
+      - data/Car_details_v3.csv
+      - data/CAR_DETAILS_FROM_CAR_DEKHO.csv
+      - prepare.py
+    outs:
+      - data/cleaned.csv
+    params:
+      - preprocessing
+
+  train_linear:
+    cmd: python linear_regression/learn_lr.py
+    deps:
+      - data/cleaned.csv
+      - linear_regression/learn_lr.py
+    params:
+      - preprocessing
+      - linear_regression
+    outs:
+      - models/linear_model.pkl
+      - models/linear_scaler.pkl
+    metrics:
+      - metrics/linear_metrics.json
+    plots:
+      - plots/linear_feature_coefficients.png
+      - plots/linear_val_pred_vs_true.png
+      - plots/linear_val_residuals.png
+
+  test_linear:
+    cmd: python linear_regression/test_lr.py
+    deps:
+      - data/cleaned.csv
+      - models/linear_model.pkl
+      - models/linear_scaler.pkl
+      - linear_regression/test_lr.py
+    params:
+      - preprocessing
+    metrics:
+      - metrics/test_linear.json
+    plots:
+      - plots/linear_test_pred_vs_true.png
+      - plots/linear_test_residuals.png
+      - plots/linear_test_coefficients.png
+
+  valid_linear:
+    cmd: python linear_regression/valid_lr.py
+    deps:
+      - data/cleaned.csv
+      - linear_regression/valid_lr.py
+    params:
+      - preprocessing
+    metrics:
+      - metrics/linear_cv.json
+    plots:
+      - plots/linear_cv_rmse.png
+
+  train_tree:
+    cmd: python decision_tree/learn_tree.py
+    deps:
+      - data/cleaned.csv
+      - decision_tree/learn_tree.py
+    params:
+      - preprocessing
+      - decision_tree
+    outs:
+      - models/tree_model.pkl
+    metrics:
+      - metrics/tree_metrics.json
+    plots:
+      - plots/tree_feature_importance.png
+      - plots/tree_first_nodes.png
+      - plots/tree_val_pred_vs_true.png
+      - plots/tree_val_residuals.png
+
+  test_tree:
+    cmd: python decision_tree/test_tree.py
+    deps:
+      - data/cleaned.csv
+      - models/tree_model.pkl
+      - decision_tree/test_tree.py
+    params:
+      - preprocessing
+    metrics:
+      - metrics/test_tree.json
+    plots:
+      - plots/tree_test_pred_vs_true.png
+      - plots/tree_test_residuals.png
+      - plots/tree_test_importance.png
+
+  valid_tree:
+    cmd: python decision_tree/valid_tree.py
+    deps:
+      - data/cleaned.csv
+      - decision_tree/valid_tree.py
+    params:
+      - preprocessing
+      - decision_tree
+    metrics:
+      - metrics/tree_cv.json
+    plots:
+      - plots/tree_cv_rmse.png
+
+  train_catboost:
+    cmd: python CatBoost/learn_cb.py
+    deps:
+      - data/cleaned.csv
+      - CatBoost/learn_cb.py
+    params:
+      - preprocessing
+      - catboost
+    outs:
+      - models/catboost_model.cbm
+    metrics:
+      - metrics/catboost_metrics.json
+    plots:
+      - plots/catboost_feature_importance.png
+      - plots/catboost_val_pred_vs_true.png
+      - plots/catboost_val_residuals.png
+
+  test_catboost:
+    cmd: python CatBoost/test_cb.py
+    deps:
+      - data/cleaned.csv
+      - models/catboost_model.cbm
+      - CatBoost/test_cb.py
+    params:
+      - preprocessing
+    metrics:
+      - metrics/test_catboost.json
+    plots:
+      - plots/catboost_test_importance.png
+      - plots/catboost_test_pred_vs_true.png
+      - plots/catboost_test_residuals.png
+
+  valid_catboost:
+    cmd: python CatBoost/valid_cb.py
+    deps:
+      - data/cleaned.csv
+      - CatBoost/valid_cb.py
+    params:
+      - preprocessing
+      - catboost
+    metrics:
+      - metrics/catboost_cv.json
+    plots:
+      - plots/catboost_cv_rmse.png
+
+  train_xgboost:
+    cmd: python XGBoost/learn_xgb.py
+    deps:
+      - data/cleaned.csv
+      - XGBoost/learn_xgb.py
+    params:
+      - preprocessing
+      - xgboost
+    outs:
+      - models/xgboost_model.json
+    metrics:
+      - metrics/xgb_metrics.json
+    plots:
+      - plots/xgb_feature_importance.png
+      - plots/xgb_val_pred_vs_true.png
+      - plots/xgb_val_residuals.png
+
+  test_xgboost:
+    cmd: python XGBoost/test_xgb.py
+    deps:
+      - data/cleaned.csv
+      - models/xgboost_model.json
+      - XGBoost/test_xgb.py
+    params:
+      - preprocessing
+    metrics:
+      - metrics/test_xgb.json
+    plots:
+      - plots/xgb_test_importance.png
+      - plots/xgb_test_pred_vs_true.png
+      - plots/xgb_test_residuals.png
+
+  valid_xgboost:
+    cmd: python XGBoost/valid_xgb.py
+    deps:
+      - data/cleaned.csv
+      - XGBoost/valid_xgb.py
+    params:
+      - preprocessing
+      - xgboost
+    metrics:
+      - metrics/xgb_cv.json
+    plots:
+      - plots/xgb_cv_rmse.png
+
+  train_mlp:
+    cmd: python net/learn_net.py
+    deps:
+      - data/cleaned.csv
+      - net/learn_net.py
+    params:
+      - preprocessing
+      - mlp
+    outs:
+      - models/mlp_model.h5
+      - models/net_scaler.pkl
+      - logs/neural/fit/
+    metrics:
+      - metrics/mlp_metrics.json
+    plots:
+      - plots/mlp_learning_curves.png
+      - plots/mlp_learning_curves_mae.png
+      - plots/mlp_weights_layer0.png
+      - plots/mlp_weights_layer2.png
+      - plots/mlp_weights_layer4.png
+      - plots/mlp_val_pred_vs_true.png
+      - plots/mlp_val_residuals.png
+
+  test_mlp:
+    cmd: python net/test_net.py
+    deps:
+      - data/cleaned.csv
+      - models/mlp_model.h5
+      - models/net_scaler.pkl
+      - net/test_net.py
+    params:
+      - preprocessing
+    metrics:
+      - metrics/test_mlp.json
+    plots:
+      - plots/mlp_test_pred_vs_true.png
+      - plots/mlp_test_residuals.png
+
+  valid_mlp:
+    cmd: python net/valid_net.py
+    deps:
+      - data/cleaned.csv
+      - net/valid_net.py
+    params:
+      - preprocessing
+      - mlp
+    metrics:
+      - metrics/mlp_cv.json
+    plots:
+      - plots/mlp_cv_rmse.png
+
+  evaluate:
+    cmd: python evaluate.py   # 需要您创建这个脚本来汇总所有指标
+    deps:
+      - metrics/test_linear.json
+      - metrics/test_tree.json
+      - metrics/test_catboost.json
+      - metrics/test_xgb.json
+      - metrics/test_mlp.json
+    outs:
+      - reports/comparison_table.csv
+    metrics:
+      - metrics/final_comparison.json
